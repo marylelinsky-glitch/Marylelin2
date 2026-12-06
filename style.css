@@ -297,3 +297,14 @@ a {
     grid-template-columns: 1fr;
   }
 }
+html, body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+    color: var(--ivory);
+    background:
+        linear-gradient(145deg, rgba(16, 10, 16, 0.72), rgba(29, 16, 27, 0.68) 55%, rgba(16, 10, 16, 0.78)),
+        url("images/fundo-libelula-2.png") repeat center top / 420px auto;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    line-height: 1.65;
+}
