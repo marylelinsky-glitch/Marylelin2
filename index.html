@@ -142,3 +142,541 @@
             height: 100%;
             top: 0;
             left: 0;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--ink);
+        }
+
+        html, body {
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            color: var(--ivory);
+            background:
+                linear-gradient(145deg, rgba(16, 10, 16, 0.72), rgba(29, 16, 27, 0.68) 55%, rgba(16, 10, 16, 0.78)),
+                url("fundo-libelula-2.png") repeat center top / 420px auto;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            line-height: 1.65;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, .font-cinzel {
+            font-family: "Cinzel", Georgia, serif;
+        }
+
+        .site-container {
+            width: min(100% - 28px, 1120px);
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: clamp(12px, 3vw, 24px);
+            padding-right: clamp(12px, 3vw, 24px);
+        }
+
+        .section-padding {
+            padding-top: 3.5rem;
+            padding-bottom: 3.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .section-padding {
+                padding-top: 5rem;
+                padding-bottom: 5rem;
+            }
+        }
+
+        .section-content {
+            width: 100%;
+        }
+
+        .royal-panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .royal-panel:hover {
+            border-color: var(--gold-light);
+        }
+
+        .btn-royal-primary {
+            background: var(--wine);
+            color: var(--ivory);
+            border: 1px solid var(--gold);
+            font-family: "Cinzel", Georgia, serif;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .btn-royal-primary:hover {
+            background: var(--wine-light);
+            color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-royal-ghost {
+            background: rgba(16, 10, 16, 0.75);
+            color: var(--ivory);
+            border: 1px solid var(--line);
+            font-family: "Cinzel", Georgia, serif;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .btn-royal-ghost:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .royal-input {
+            width: 100%;
+            background: rgba(16, 10, 16, 0.78);
+            border: 1px solid var(--line);
+            color: var(--ivory);
+            padding: 0.7rem 1rem;
+            font-size: 1.05rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .royal-input:focus {
+            outline: none;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 0 1px var(--gold-light);
+        }
+    </style>
+</head>
+
+<body class="font-cormorant text-ivory antialiased">
+    <!-- Hero Section: The main landing area -->
+    <header class="relative min-h-screen flex items-center justify-center border-b border-[rgba(184,154,101,0.48)] overflow-hidden">
+        <!-- Hero Background Image (image.jpeg) -->
+        <img
+            src="image.jpeg"
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none"
+        >
+
+        <!-- Background Effects Layer -->
+        <div id="particles-js"></div>
+        <div class="animated-bg" id="animated-bg"></div>
+        <div class="absolute inset-0 bg-grid-gold bg-[size:60px_60px]"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#100a10]/90 via-[#100a10]/60 to-[#321323]/40"></div>
+
+        <!-- Content Layer -->
+        <div class="hero-content site-container relative flex flex-col items-center justify-center min-h-screen py-20">
+            <!-- Profile Image (profile.jpeg) with Royal Glow -->
+            <div class="relative mb-8">
+                <div class="absolute inset-0 bg-[#591d37]/45 rounded-full blur-3xl"></div>
+                <div class="absolute -inset-1 bg-gradient-to-r from-[#b89a65] to-[#ddc89b] rounded-full blur opacity-40"></div>
+                <img
+                    src="profile.jpeg"
+                    alt="Marylelin Lelinsky Profile"
+                    class="relative w-40 h-40 md:w-48 md:h-48 rounded-full border-2 border-[#b89a65] shadow-2xl object-cover transform hover:scale-105 transition-all duration-300"
+                >
+            </div>
+
+            <!-- Name and Title -->
+            <div class="relative text-center">
+                <p class="font-cinzel text-xs uppercase tracking-[2.6px] text-[#b89a65] mb-2">
+                    Dark Royalcore Portfolio
+                </p>
+                <h1 class="font-cinzel font-normal text-4xl sm:text-5xl md:text-6xl mb-3 bg-gradient-to-r from-[#ddc89b] via-[#eee5d9] to-[#ddc89b] bg-clip-text text-transparent animate-gradient">
+                    Marylelin Lelinsky
+                </h1>
+                <p class="font-cinzel text-sm md:text-base uppercase tracking-[2px] text-[#c3b4b1] mb-3">
+                    Autora &amp; Ilustradora
+                </p>
+            </div>
+
+            <!-- Quote / Subtitle -->
+            <p class="italic text-xl md:text-2xl text-[#eee5d9] mb-8 text-center max-w-2xl">
+                “Há mundos que só existem quando ousamos imaginá-los.”
+            </p>
+
+            <!-- Call-to-Action Buttons -->
+            <div class="flex flex-wrap gap-4 justify-center mt-6">
+                <a href="#projects"
+                   class="btn-royal-primary group px-7 py-3 text-xs inline-flex items-center">
+                    <span>Ver Projetos</span>
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#contact"
+                   class="btn-royal-ghost group px-7 py-3 text-xs inline-flex items-center">
+                    <span>Contacto</span>
+                    <i class="fas fa-envelope ml-2 group-hover:scale-110 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Enhanced Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-10">
+            <span class="font-cinzel text-[11px] uppercase tracking-[2px] text-[#c3b4b1] mb-2">Explorar</span>
+            <div class="animate-bounce">
+                <svg class="w-6 h-6 text-[#ddc89b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 flex-grow">
+        <div class="site-container py-12">
+
+            <!-- SECTION: About Me -->
+            <section class="section-content section-padding">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="font-cinzel font-normal text-2xl md:text-3xl text-center mb-8 text-[#ddc89b]">
+                        Sobre Mim
+                    </h2>
+                    <div class="royal-panel p-8 md:p-10">
+                        <p class="text-xl md:text-2xl text-center leading-relaxed text-[#eee5d9]">
+                            Olá! Sou <strong class="font-semibold text-[#ddc89b]">Marylelin Lelinsky</strong>,
+                            <strong class="font-semibold text-[#b89a65]">Autora &amp; Ilustradora</strong>.
+                            Há mundos que só existem quando ousamos imaginá-los — este espaço reúne histórias,
+                            obras e criações visuais.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Skills -->
+            <section class="section-content section-padding">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="font-cinzel font-normal text-2xl md:text-3xl text-center mb-8 text-[#ddc89b]">
+                        Competências
+                    </h2>
+                    <div class="royal-panel p-8 md:p-10 space-y-6">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2 text-lg">
+                                <span class="font-cinzel text-xs uppercase tracking-[1.6px] text-[#eee5d9]">Ilustração</span>
+                                <span class="text-[#ddc89b] font-semibold">95%</span>
+                            </div>
+                            <div class="skill-progress">
+                                <div class="skill-progress-bar" style="width: 95%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2 text-lg">
+                                <span class="font-cinzel text-xs uppercase tracking-[1.6px] text-[#eee5d9]">Escrita &amp; Narrativa</span>
+                                <span class="text-[#ddc89b] font-semibold">90%</span>
+                            </div>
+                            <div class="skill-progress">
+                                <div class="skill-progress-bar" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2 text-lg">
+                                <span class="font-cinzel text-xs uppercase tracking-[1.6px] text-[#eee5d9]">Direção Visual</span>
+                                <span class="text-[#ddc89b] font-semibold">88%</span>
+                            </div>
+                            <div class="skill-progress">
+                                <div class="skill-progress-bar" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Projects -->
+            <section id="projects" class="section-content section-padding">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="font-cinzel font-normal text-2xl md:text-3xl text-center mb-12 text-[#ddc89b]">
+                        Projetos em Destaque
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                        <!-- Card 1 -->
+                        <div class="group royal-panel overflow-hidden transform hover:-translate-y-1">
+                            <div class="relative overflow-hidden border-b border-[rgba(184,154,101,0.48)]">
+                                <div class="h-48 bg-gradient-to-br from-[#321323] via-[#591d37] to-[#1b101a] flex items-center justify-center">
+                                    <i class="fas fa-feather-alt text-6xl text-[#ddc89b]/90"></i>
+                                </div>
+                                <div class="absolute inset-0 bg-[#100a10]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
+                                    <a href="#work" class="p-3 bg-[#591d37] hover:bg-[#7d3b55] border border-[#b89a65] text-[#ddc89b] transition-colors duration-200">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="https://github.com/marylelinsky-glitch/Marylelin2" target="_blank" class="p-3 bg-[#1b101a] hover:bg-[#321323] border border-[#b89a65] text-[#eee5d9] transition-colors duration-200">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-cinzel font-normal text-xl mb-2 text-[#ddc89b]">Obra &amp; Histórias</h3>
+                                <p class="text-[#c3b4b1] mb-4 text-base leading-relaxed">
+                                    Conjunto de narrativas, livros e universos literários criados com identidade própria.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-[#321323]/80 border border-[rgba(184,154,101,0.4)] text-[#ddc89b] text-xs font-cinzel tracking-wider uppercase">Literatura</span>
+                                    <span class="px-3 py-1 bg-[#321323]/80 border border-[rgba(184,154,101,0.4)] text-[#ddc89b] text-xs font-cinzel tracking-wider uppercase">Autoria</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="group royal-panel overflow-hidden transform hover:-translate-y-1">
+                            <div class="relative overflow-hidden border-b border-[rgba(184,154,101,0.48)]">
+                                <div class="h-48 bg-gradient-to-br from-[#591d37] via-[#321323] to-[#100a10] flex items-center justify-center">
+                                    <i class="fas fa-palette text-6xl text-[#ddc89b]/90"></i>
+                                </div>
+                                <div class="absolute inset-0 bg-[#100a10]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
+                                    <a href="https://github.com/marylelinsky-glitch/marylelinsky.github.io" target="_blank" class="p-3 bg-[#591d37] hover:bg-[#7d3b55] border border-[#b89a65] text-[#ddc89b] transition-colors duration-200">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-cinzel font-normal text-xl mb-2 text-[#ddc89b]">Ilustrações &amp; Atelier</h3>
+                                <p class="text-[#c3b4b1] mb-4 text-base leading-relaxed">
+                                    Coleção de ilustrações originais, estudos visuais e séries do atelier.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-[#321323]/80 border border-[rgba(184,154,101,0.4)] text-[#ddc89b] text-xs font-cinzel tracking-wider uppercase">Ilustração</span>
+                                    <span class="px-3 py-1 bg-[#321323]/80 border border-[rgba(184,154,101,0.4)] text-[#ddc89b] text-xs font-cinzel tracking-wider uppercase">Galeria</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="group royal-panel overflow-hidden transform hover:-translate-y-1">
+                            <div class="relative overflow-hidden border-b border-[rgba(184,154,101,0.48)]">
+                                <div class="h-48 bg-gradient-to-br from-[#1b101a] via-[#591d37] to-[#321323] flex items-center justify-center">
+                                    <i class="fas fa-crown text-6xl text-[#ddc89b]/90"></i>
+                                </div>
+                                <div class="absolute inset-0 bg-[#100a10]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
+                                    <a href="#contact" class="p-3 bg-[#591d37] hover:bg-[#7d3b55] border border-[#b89a65] text-[#ddc89b] transition-colors duration-200">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="https://github.com/marylelinsky-glitch/Marylelin2" target="_blank" class="p-3 bg-[#1b101a] hover:bg-[#321323] border border-[#b89a65] text-[#eee5d9] transition-colors duration-200">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-cinzel font-normal text-xl mb-2 text-[#ddc89b]">Portfólio Editorial</h3>
+                                <p class="text-[#c3b4b1] mb-4 text-base leading-relaxed">
+                                    Apresentação digital unindo estética Dark Royalcore e estrutura modular.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-[#321323]/80 border border-[rgba(184,154,101,0.4)] text-[#ddc89b] text-xs font-cinzel tracking-wider uppercase">HTML</span>
+                                    <span class="px-3 py-1 bg-[#321323]/80 border border-[rgba(184,154,101,0.4)] text-[#ddc89b] text-xs font-cinzel tracking-wider uppercase">CSS</span>
+                                    <span class="px-3 py-1 bg-[#321323]/80 border border-[rgba(184,154,101,0.4)] text-[#ddc89b] text-xs font-cinzel tracking-wider uppercase">Web</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View More Projects Button -->
+                    <div class="text-center mt-12">
+                        <a href="https://github.com/marylelinsky-glitch?tab=repositories" target="_blank"
+                           class="btn-royal-ghost inline-flex items-center px-6 py-3 text-xs">
+                            <span class="mr-2">Ver Mais Projetos</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tools Section -->
+            <section class="section-content section-padding">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="font-cinzel font-normal text-2xl md:text-3xl text-center mb-8 text-[#ddc89b]">
+                        Ferramentas
+                    </h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                        <div class="group royal-panel p-6">
+                            <i class="fab fa-github text-4xl text-[#ddc89b] group-hover:text-[#b89a65] transition-colors duration-300 block text-center mb-2"></i>
+                            <p class="text-center text-sm font-cinzel uppercase tracking-wider text-[#eee5d9]">GitHub</p>
+                        </div>
+                        <div class="group royal-panel p-6">
+                            <i class="fas fa-pen-nib text-4xl text-[#ddc89b] group-hover:text-[#b89a65] transition-colors duration-300 block text-center mb-2"></i>
+                            <p class="text-center text-sm font-cinzel uppercase tracking-wider text-[#eee5d9]">Ilustração</p>
+                        </div>
+                        <div class="group royal-panel p-6">
+                            <i class="fas fa-book-open text-4xl text-[#ddc89b] group-hover:text-[#b89a65] transition-colors duration-300 block text-center mb-2"></i>
+                            <p class="text-center text-sm font-cinzel uppercase tracking-wider text-[#eee5d9]">Escrita</p>
+                        </div>
+                        <div class="group royal-panel p-6">
+                            <i class="fas fa-layer-group text-4xl text-[#ddc89b] group-hover:text-[#b89a65] transition-colors duration-300 block text-center mb-2"></i>
+                            <p class="text-center text-sm font-cinzel uppercase tracking-wider text-[#eee5d9]">Layout</p>
+                        </div>
+                        <div class="group royal-panel p-6">
+                            <i class="fas fa-code text-4xl text-[#ddc89b] group-hover:text-[#b89a65] transition-colors duration-300 block text-center mb-2"></i>
+                            <p class="text-center text-sm font-cinzel uppercase tracking-wider text-[#eee5d9]">VS Code</p>
+                        </div>
+                        <div class="group royal-panel p-6">
+                            <i class="fas fa-sparkles text-4xl text-[#ddc89b] group-hover:text-[#b89a65] transition-colors duration-300 block text-center mb-2"></i>
+                            <p class="text-center text-sm font-cinzel uppercase tracking-wider text-[#eee5d9]">Criação</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Contact Form -->
+            <!-- IMPORTANT: Replace 'your-form-id' with your actual Formspree form ID -->
+            <section id="contact" class="section-content section-padding">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="font-cinzel font-normal text-2xl md:text-3xl text-center mb-8 text-[#ddc89b]">
+                        Entrar em Contacto
+                    </h2>
+                    <div class="royal-panel p-8 md:p-10">
+                        <form action="https://formspree.io/f/your-form-id" method="POST" class="space-y-6">
+                            <div>
+                                <label for="name" class="block font-cinzel text-xs uppercase tracking-[1.6px] text-[#ddc89b] mb-2">Nome</label>
+                                <input type="text" name="name" id="name" required class="royal-input">
+                            </div>
+                            <div>
+                                <label for="email" class="block font-cinzel text-xs uppercase tracking-[1.6px] text-[#ddc89b] mb-2">Email</label>
+                                <input type="email" name="email" id="email" required class="royal-input">
+                            </div>
+                            <div>
+                                <label for="message" class="block font-cinzel text-xs uppercase tracking-[1.6px] text-[#ddc89b] mb-2">Mensagem</label>
+                                <textarea name="message" id="message" rows="4" required class="royal-input"></textarea>
+                            </div>
+                            <div class="text-center pt-2">
+                                <button type="submit" class="btn-royal-primary inline-flex items-center px-6 py-3 text-xs">
+                                    <span>Enviar Mensagem</span>
+                                    <i class="fas fa-paper-plane ml-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Links -->
+            <section class="section-content section-padding">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="font-cinzel font-normal text-2xl md:text-3xl text-center mb-8 text-[#ddc89b]">
+                        Redes &amp; Contacto
+                    </h2>
+                    <div class="royal-panel p-8">
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                            <a href="#" target="_blank" aria-label="Instagram" class="group text-center">
+                                <i class="fab fa-instagram text-4xl text-[#c3b4b1] group-hover:text-[#ddc89b] transform group-hover:scale-110 transition-all duration-300"></i>
+                            </a>
+                            <a href="#" target="_blank" aria-label="Twitter" class="group text-center">
+                                <i class="fab fa-twitter text-4xl text-[#c3b4b1] group-hover:text-[#ddc89b] transform group-hover:scale-110 transition-all duration-300"></i>
+                            </a>
+                            <a href="https://github.com/marylelinsky-glitch" target="_blank" aria-label="GitHub" class="group text-center">
+                                <i class="fab fa-github text-4xl text-[#c3b4b1] group-hover:text-[#ddc89b] transform group-hover:scale-110 transition-all duration-300"></i>
+                            </a>
+                            <a href="#" target="_blank" aria-label="Telegram" class="group text-center">
+                                <i class="fab fa-telegram text-4xl text-[#c3b4b1] group-hover:text-[#ddc89b] transform group-hover:scale-110 transition-all duration-300"></i>
+                            </a>
+                            <a href="#" target="_blank" aria-label="YouTube" class="group text-center">
+                                <i class="fab fa-youtube text-4xl text-[#c3b4b1] group-hover:text-[#ddc89b] transform group-hover:scale-110 transition-all duration-300"></i>
+                            </a>
+                            <a href="#contact" aria-label="Email" class="group text-center">
+                                <i class="fas fa-envelope text-4xl text-[#c3b4b1] group-hover:text-[#ddc89b] transform group-hover:scale-110 transition-all duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="relative z-10 bg-[#100a10] border-t border-[rgba(184,154,101,0.48)] text-[#c3b4b1] py-8">
+        <div class="site-container">
+            <p class="font-cinzel text-xs tracking-[1.4px] uppercase text-center">
+                &copy; 2026
+                <a href="https://github.com/marylelinsky-glitch" target="_blank"
+                   class="text-[#ddc89b] hover:text-[#b89a65] transition-colors duration-300">
+                    Marylelin Lelinsky
+                </a>
+                — Autora &amp; Ilustradora
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Functionality -->
+    <script>
+        function createBubbles() {
+            const section = document.getElementById('animated-bg');
+            if (!section) return;
+            const bubbleCount = 15;
+
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('span');
+                const size = Math.random() * 60 + 20;
+
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDelay = `${Math.random() * 10}s`;
+                bubble.style.animationDuration = `${Math.random() * 20 + 15}s`;
+
+                section.appendChild(bubble);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', createBubbles);
+
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": { "value": 70, "density": { "enable": true, "value_area": 800 } },
+                    "color": { "value": "#ddc89b" },
+                    "shape": { "type": "circle" },
+                    "opacity": { "value": 0.4, "random": true },
+                    "size": { "value": 2.5, "random": true },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 150,
+                        "color": "#b89a65",
+                        "opacity": 0.28,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 1.8,
+                        "direction": "none",
+                        "random": true,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": { "enable": true, "mode": "grab" },
+                        "onclick": { "enable": true, "mode": "push" },
+                        "resize": true
+                    }
+                },
+                "retina_detect": true
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
